@@ -6,7 +6,10 @@ import url from 'url';
 import type { InstallOptions, InstallResult } from './index.ts';
 
 const ERROR_CODE = 9;
-const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const isCJS = typeof require !== 'undefined' && require !== global.require;
+const __dirname = path.dirname(typeof __filename !== 'undefined' && __filename !== global.__filename ? __filename : url.fileURLToPath(import.meta.url));
 
 function getPackageVersion(): string {
   const packagePath = path.join(__dirname, '..', '..', 'package.json');
@@ -78,7 +81,7 @@ export default (argv: string[], name?: string): void => {
 type InstallFn = (versionExpression: string, options: InstallOptions, callback: (err?: Error | null, result?: InstallResult) => void) => void;
 
 function loadIndex(callback: (err: Error | null, install?: InstallFn) => void): void {
-  if (typeof require === 'undefined') {
+  if (!isCJS) {
     import('./index.js').then((mod) => callback(null, mod.default || mod)).catch((err) => callback(err instanceof Error ? err : new Error(String(err))));
   } else {
     try {

@@ -6,7 +6,9 @@ import installCompressed from './installCompressed.ts';
 import installExe from './installExe.ts';
 import installSource from './installSource/index.ts';
 
-const _require = typeof require === 'undefined' ? Module.createRequire(import.meta.url) : require;
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const _require = typeof require !== 'undefined' && require !== global.require ? require : Module.createRequire(import.meta.url);
 
 export default function installFilename(filename: string, version: string, dest: string, options: ResolvedInstallOptions, callback: ChecksumCallback): void {
   // deferred: node-filename-to-dist-paths pulls fetch-json-cache, only needed to actually resolve an install

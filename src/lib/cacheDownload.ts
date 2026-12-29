@@ -4,7 +4,9 @@ import { stagedCache } from 'staged-cache';
 import type { NoParamCallback } from '../types.ts';
 import httpStatusError from './httpStatusError.ts';
 
-const _require = typeof require === 'undefined' ? Module.createRequire(import.meta.url) : require;
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const _require = typeof require !== 'undefined' && require !== global.require ? require : Module.createRequire(import.meta.url);
 
 // The one place a download enters the cache: it is fetched into a staging file beside `dest`, checked there and only then renamed into place,
 // so a bad body (a non-2xx response, a corrupt or truncated file) is never at `dest`, not even briefly.
