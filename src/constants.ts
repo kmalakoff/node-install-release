@@ -1,7 +1,7 @@
 import keys from 'lodash.keys';
 import path from 'path';
 import { homedir } from './compat.ts';
-import createStoragePaths from './createStoragePaths.ts';
+import createStoragePaths from './create-storage-paths.ts';
 import files from './files.ts';
 
 import type { FilePath } from './types.ts';

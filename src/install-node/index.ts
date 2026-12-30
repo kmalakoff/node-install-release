@@ -1,7 +1,7 @@
-import isMusl from '../lib/isMusl.ts';
+import isMusl from '../lib/is-musl.ts';
 import type { ChecksumResult, NoParamCallback, ResolvedInstallOptions } from '../types.ts';
-import installFilename from './installFilename.ts';
-import searchList from './searchList.ts';
+import installFilename from './install-filename.ts';
+import searchList from './search-list.ts';
 
 export default function install(version: string, dest: string, options: ResolvedInstallOptions, callback: NoParamCallback): void {
   const filenames = searchList(version, options, isMusl());

@@ -50,9 +50,9 @@ import spawn from 'cross-spawn-cb';
 import values from 'lodash.values';
 import install, { isMusl } from 'node-install-release';
 import { spawnOptions } from 'node-version-utils';
-import getTarget from '../../src/lib/getTarget.ts';
+import getTarget from '../../src/lib/get-target.ts';
 import { CACHE_PATH } from '../lib/constants.ts';
-import installsMusl from '../lib/installsMusl.ts';
+import installsMusl from '../lib/installs-musl.ts';
 import validate from '../lib/validate.ts';
 
 function addTests(version: string, target: Target) {

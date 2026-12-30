@@ -1,9 +1,9 @@
 import assert from 'assert';
 import fs from 'fs';
 
-import isMusl, { isMuslHeader, isMuslLib } from '../../../src/lib/isMusl.ts';
+import isMusl, { isMuslHeader, isMuslLib } from '../../../src/lib/is-musl.ts';
 
-describe('lib/isMusl', () => {
+describe('lib/is-musl', () => {
   describe('isMuslHeader', () => {
     it('a header with glibcVersionRuntime is glibc', () => {
       assert.equal(isMuslHeader({ glibcVersionRuntime: '2.36' }), false);

@@ -2,7 +2,7 @@ import fs from 'fs';
 import Module from 'module';
 import path from 'path';
 import Queue from 'queue-cb';
-import conditionalCopy from '../../lib/conditionalCopy.ts';
+import conditionalCopy from '../../lib/conditional-copy.ts';
 
 import type { InstallOptions, NoParamCallback } from '../../types.ts';
 

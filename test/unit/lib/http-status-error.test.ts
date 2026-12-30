@@ -1,9 +1,9 @@
 import assert from 'assert';
-import httpStatusError from '../../../src/lib/httpStatusError.ts';
+import httpStatusError from '../../../src/lib/http-status-error.ts';
 
 const ENDPOINT = 'https://nodejs.org/dist/v0.0.0/SHASUMS256.txt';
 
-describe('lib/httpStatusError', () => {
+describe('lib/http-status-error', () => {
   it('200 is success', () => {
     assert.equal(httpStatusError(ENDPOINT, 200), null);
   });

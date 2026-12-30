@@ -4,7 +4,7 @@ import Queue from 'queue-cb';
 import { NODE_DIST_BASE_URL } from '../constants.ts';
 import extract from '../lib/extract.ts';
 import type { ChecksumCallback, ChecksumResult, ResolvedInstallOptions } from '../types.ts';
-import downloadValidated from './downloadValidated.ts';
+import downloadValidated from './download-validated.ts';
 
 export default function installCompressed(distPath: string, dest: string, options: ResolvedInstallOptions, callback: ChecksumCallback): void {
   const downloadPath = `${NODE_DIST_BASE_URL}/${distPath}`;

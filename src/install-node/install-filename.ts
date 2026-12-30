@@ -2,9 +2,9 @@ import Module from 'module';
 import path from 'path';
 import { EXTENSIONS_COMPRESSED } from '../constants.ts';
 import type { ChecksumCallback, ResolvedInstallOptions } from '../types.ts';
-import installCompressed from './installCompressed.ts';
-import installExe from './installExe.ts';
-import installSource from './installSource/index.ts';
+import installCompressed from './install-compressed.ts';
+import installExe from './install-exe.ts';
+import installSource from './install-source/index.ts';
 
 // `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
 // sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.

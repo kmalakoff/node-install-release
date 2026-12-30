@@ -1,7 +1,7 @@
 import path from 'path';
 import Queue from 'queue-cb';
 import { NPM_FILE_PATHS } from '../constants.ts';
-import conditionalCopy from '../lib/conditionalCopy.ts';
+import conditionalCopy from '../lib/conditional-copy.ts';
 
 import type { InstallOptions, NoParamCallback } from '../types.ts';
 

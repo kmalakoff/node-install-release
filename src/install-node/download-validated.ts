@@ -1,7 +1,7 @@
 import { verifySha256 } from 'staged-cache';
-import cacheDownload from '../lib/cacheDownload.ts';
+import cacheDownload from '../lib/cache-download.ts';
 import type { ChecksumCallback, ChecksumResult, ResolvedInstallOptions } from '../types.ts';
-import fetchExpectedChecksum from './fetchExpectedChecksum.ts';
+import fetchExpectedChecksum from './fetch-expected-checksum.ts';
 
 // A cached file whose sha256 is not the published one is fetched again; a download that fails it is fetched once more, then reported.
 // Nothing that fails the checksum is ever left at cachePath.

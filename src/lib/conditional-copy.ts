@@ -1,6 +1,6 @@
 import fs from 'fs';
 import type { NoParamCallback } from '../types.ts';
-import copyFile from './copyFile.ts';
+import copyFile from './copy-file.ts';
 
 export default function conditionalCopy(src: string, dest: string, optional: boolean, callback: NoParamCallback): void {
   if (typeof optional === 'function') return callback(new Error('conditionalCopy missing options'));

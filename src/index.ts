@@ -22,6 +22,6 @@ export default function install(versionExpression: string, options?: InstallOpti
     })
   );
 }
-export { default as createResult } from './createResult.ts';
-export { default as createStoragePaths } from './createStoragePaths.ts';
-export { default as isMusl } from './lib/isMusl.ts';
+export { default as createResult } from './create-result.ts';
+export { default as createStoragePaths } from './create-storage-paths.ts';
+export { default as isMusl } from './lib/is-musl.ts';

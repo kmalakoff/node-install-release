@@ -6,9 +6,9 @@ import tempSuffix from 'temp-suffix';
 import { NODE_DIST_BASE_URL } from '../../constants.ts';
 import extract from '../../lib/extract.ts';
 import type { NoParamCallback, ResolvedInstallOptions } from '../../types.ts';
-import downloadValidated from '../downloadValidated.ts';
-import buildPosix from './buildPosix.ts';
-import buildWin32 from './buildWin32.ts';
+import downloadValidated from '../download-validated.ts';
+import buildPosix from './build-posix.ts';
+import buildWin32 from './build-win32.ts';
 
 export default function InstallSource(distPath: string, dest: string, options: ResolvedInstallOptions, callback: NoParamCallback): void {
   const platform = options.platform;

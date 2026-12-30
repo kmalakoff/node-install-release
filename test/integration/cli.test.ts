@@ -29,7 +29,7 @@ VERSIONS.splice(0, VERSIONS.length, VERSIONS[0], VERSIONS[VERSIONS.length - 1]);
 import spawn from 'cross-spawn-cb';
 import { isMusl } from 'node-install-release';
 import { spawnOptions } from 'node-version-utils';
-import installsMusl from '../lib/installsMusl.ts';
+import installsMusl from '../lib/installs-musl.ts';
 import validate from '../lib/validate.ts';
 
 const CLI = path.join(__dirname, '..', '..', 'bin', 'cli.js');

@@ -2,10 +2,10 @@ import Module from 'module';
 import path from 'path';
 import Queue from 'queue-cb';
 import { NPM_DIST_TAGS_URL, NPM_DIST_URL, NPM_MIN_VERSION } from '../constants.ts';
-import cacheDownload from '../lib/cacheDownload.ts';
+import cacheDownload from '../lib/cache-download.ts';
 import extract from '../lib/extract.ts';
-import httpStatusError from '../lib/httpStatusError.ts';
-import isNonEmptyFile from '../lib/isNonEmptyFile.ts';
+import httpStatusError from '../lib/http-status-error.ts';
+import isNonEmptyFile from '../lib/is-non-empty-file.ts';
 
 import type { ResolvedInstallOptions } from '../types.ts';
 

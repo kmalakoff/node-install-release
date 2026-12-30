@@ -9,14 +9,14 @@ import { stagedCache } from 'staged-cache';
 
 import { DEFAULT_STORAGE_PATHS } from '../constants.ts';
 
-import createResult from '../createResult.ts';
-import createStoragePaths from '../createStoragePaths.ts';
-import installNode from '../installNode/index.ts';
+import createResult from '../create-result.ts';
+import createStoragePaths from '../create-storage-paths.ts';
+import installNode from '../install-node/index.ts';
 
-import installNPM from '../installNPM/index.ts';
-import checkMissing from '../lib/checkMissing.ts';
-import ensureDestinationParent from '../lib/ensureDestinationParent.ts';
-import getTarget from '../lib/getTarget.ts';
+import installNPM from '../install-npm/index.ts';
+import checkMissing from '../lib/check-missing.ts';
+import ensureDestinationParent from '../lib/ensure-destination-parent.ts';
+import getTarget from '../lib/get-target.ts';
 
 import type { InstallCallback, InstallOptions, ResolvedInstallOptions } from '../types.ts';
 

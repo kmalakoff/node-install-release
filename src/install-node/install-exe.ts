@@ -3,9 +3,9 @@ import path from 'path';
 import Queue from 'queue-cb';
 
 import { NODE_DIST_BASE_URL, NODE_FILE_PATHS } from '../constants.ts';
-import copyFile from '../lib/copyFile.ts';
+import copyFile from '../lib/copy-file.ts';
 import type { NoParamCallback, ResolvedInstallOptions } from '../types.ts';
-import downloadValidated from './downloadValidated.ts';
+import downloadValidated from './download-validated.ts';
 
 export default function installExe(distPath: string, dest: string, options: ResolvedInstallOptions, callback: NoParamCallback): void {
   const platform = options.platform;

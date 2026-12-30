@@ -1,8 +1,8 @@
 import path from 'path';
 import { DEFAULT_STORAGE_PATHS, NODE_FILE_PATHS } from './constants.ts';
 
-import createStoragePaths from './createStoragePaths.ts';
-import getTarget from './lib/getTarget.ts';
+import createStoragePaths from './create-storage-paths.ts';
+import getTarget from './lib/get-target.ts';
 import type { InstallOptions, InstallResult } from './types.ts';
 
 export default function createResult(options: InstallOptions, version: string): InstallResult {

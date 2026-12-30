@@ -1,6 +1,6 @@
 import Module from 'module';
 import { NODE_DIST_BASE_URL } from '../constants.ts';
-import httpStatusError from '../lib/httpStatusError.ts';
+import httpStatusError from '../lib/http-status-error.ts';
 
 // `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
 // sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.

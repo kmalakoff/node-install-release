@@ -3,7 +3,7 @@ import Module from 'module';
 import Queue from 'queue-cb';
 import type { NoParamCallback } from '../types.ts';
 
-import ensureDestinationParent from './ensureDestinationParent.ts';
+import ensureDestinationParent from './ensure-destination-parent.ts';
 
 // `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
 // sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.

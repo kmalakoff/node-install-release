@@ -1,7 +1,7 @@
 import Queue from 'queue-cb';
 import type { NoParamCallback, ResolvedInstallOptions } from '../types.ts';
-import installBin from './installBin.ts';
-import installLib from './installLib.ts';
+import installBin from './install-bin.ts';
+import installLib from './install-lib.ts';
 
 export default function install(version: string, dest: string, options: ResolvedInstallOptions, callback: NoParamCallback): void {
   let npmVersion: string | null | undefined = null;

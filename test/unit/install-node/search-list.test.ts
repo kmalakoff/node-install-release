@@ -1,6 +1,6 @@
 import assert from 'assert';
 
-import searchList from '../../../src/installNode/searchList.ts';
+import searchList from '../../../src/install-node/search-list.ts';
 import type { ResolvedInstallOptions } from '../../../src/types.ts';
 
 const MUSL_VERSION = 'v24.20.0'; // the oldest version with a linux-x64-musl build

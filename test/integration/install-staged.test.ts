@@ -9,7 +9,8 @@ import install, { isMusl } from 'node-install-release';
 import path from 'path';
 import url from 'url';
 import { CACHE_PATH } from '../lib/constants.ts';
-import installsMusl from '../lib/installsMusl.ts';
+import installsMusl from '../lib/installs-musl.ts';
+import { symlinkOrSkip } from '../lib/symlink-or-skip.ts';
 import validate from '../lib/validate.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
@@ -61,7 +62,6 @@ if (installsMusl(VERSION, OPTIONS) === isMusl()) {
           return fs.statSync(full).isDirectory() ? [name, treeOf(full)] : [name, fs.readFileSync(full, 'utf8')];
         });
     const linkOf = (p: string): unknown => [fs.readlinkSync(p), fs.lstatSync(p).isSymbolicLink()];
-    const symlinks = process.platform === 'win32' ? it.skip : it; // creating a link needs a privilege on Windows
 
     it('leaves a non-empty folder without node untouched and errors', (done) => {
       reset((err) => {
@@ -91,31 +91,31 @@ if (installsMusl(VERSION, OPTIONS) === isMusl()) {
       });
     });
 
-    symlinks('leaves a symlink to a file untouched and errors', (done) => {
+    it('leaves a symlink to a file untouched and errors', function (done) {
       reset((err) => {
         if (err) return done(err);
         const target = path.join(TMP_DIR, 'target.txt');
         fs.writeFileSync(target, 'target content');
-        fs.symlinkSync(target, INSTALL_PATH);
+        symlinkOrSkip(this, target, INSTALL_PATH);
         refuses(() => [linkOf(INSTALL_PATH), fs.readFileSync(target, 'utf8')], done);
       });
     });
 
-    symlinks('leaves a symlink to a non-empty folder untouched and errors', (done) => {
+    it('leaves a symlink to a non-empty folder untouched and errors', function (done) {
       reset((err) => {
         if (err) return done(err);
         const target = path.join(TMP_DIR, 'target-dir');
         mkdirp.sync(target);
         fs.writeFileSync(path.join(target, 'keep.txt'), 'inside');
-        fs.symlinkSync(target, INSTALL_PATH, 'dir');
+        symlinkOrSkip(this, target, INSTALL_PATH, 'dir');
         refuses(() => [linkOf(INSTALL_PATH), treeOf(target)], done);
       });
     });
 
-    symlinks('leaves a dangling symlink untouched and errors', (done) => {
+    it('leaves a dangling symlink untouched and errors', function (done) {
       reset((err) => {
         if (err) return done(err);
-        fs.symlinkSync(path.join(TMP_DIR, 'does-not-exist'), INSTALL_PATH);
+        symlinkOrSkip(this, path.join(TMP_DIR, 'does-not-exist'), INSTALL_PATH);
         refuses(() => [linkOf(INSTALL_PATH), fs.existsSync(path.join(TMP_DIR, 'does-not-exist'))], done);
       });
     });
@@ -175,14 +175,14 @@ if (installsMusl(VERSION, OPTIONS) === isMusl()) {
 
     it('keeps a complete install and does not install it again', (done) => {
       const execPath = path.join(INSTALL_PATH, process.platform === 'win32' ? 'node.exe' : path.join('bin', 'node'));
-      const before = fs.statSync(execPath).mtime.getTime();
-      setTimeout(() => {
-        install(VERSION, OPTIONS, (err) => {
-          if (err) return done(err);
-          assert.equal(fs.statSync(execPath).mtime.getTime(), before);
-          done();
-        });
-      }, 1100);
+      // a mtime in the past: a second install would write the file again and move it
+      const past = new Date(946684800000);
+      fs.utimesSync(execPath, past, past);
+      install(VERSION, OPTIONS, (err) => {
+        if (err) return done(err);
+        assert.equal(fs.statSync(execPath).mtime.getTime(), past.getTime());
+        done();
+      });
     });
   });
 }

@@ -1,6 +1,6 @@
-import searchList from '../../src/installNode/searchList.ts';
-import getTarget from '../../src/lib/getTarget.ts';
-import isMusl from '../../src/lib/isMusl.ts';
+import searchList from '../../src/install-node/search-list.ts';
+import getTarget from '../../src/lib/get-target.ts';
+import isMusl from '../../src/lib/is-musl.ts';
 import type { InstallOptions, ResolvedInstallOptions } from '../../src/types.ts';
 
 // whether the artifact the installer picks first for this target is a musl build
